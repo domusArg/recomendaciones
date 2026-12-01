@@ -4,17 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Outfit: tipografía de respaldo muy parecida a Creato Display, por si todavía no subiste los archivos de la fuente -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* TIPOGRAFÍA: Creato Display no está en Google Fonts. Pegá acá tus archivos (ver instrucciones). */
-@font-face{font-family:'Creato Display';font-weight:400;font-display:swap;src:local('Creato Display'),local('CreatoDisplay-Regular') /*, url(data:font/woff2;base64,PEGAR_REGULAR) format('woff2')*/}
-@font-face{font-family:'Creato Display';font-weight:700;font-display:swap;src:local('Creato Display Bold'),local('CreatoDisplay-Bold') /*, url(data:font/woff2;base64,PEGAR_BOLD) format('woff2')*/}
-:root{--bg:#F4F8FB;--card:#fff;--ink:#16242E;--muted:#4A5A66;--line:#C8D7E2;--primary:#0E74BB;--primary-dark:#0A5A92;--secondary:#FAE54A;--secondary-soft:#FEF6B8;--secondary-ink:#5C4B00;--colegio-bg:#DCEBF6;--err:#A32D2D}
+/* TIPOGRAFÍA: subí los archivos de Creato Display a una carpeta "fonts" del repositorio con estos nombres */
+@font-face{font-family:'Creato Display';font-weight:400;font-display:swap;src:local('Creato Display'),local('CreatoDisplay-Regular'),url('./fonts/CreatoDisplay-Regular.otf') format('opentype')}
+@font-face{font-family:'Creato Display';font-weight:500;font-display:swap;src:local('Creato Display Medium'),local('CreatoDisplay-Medium'),url('./fonts/CreatoDisplay-Medium.otf') format('opentype')}
+@font-face{font-family:'Creato Display';font-weight:700;font-display:swap;src:local('Creato Display Bold'),local('CreatoDisplay-Bold'),url('./fonts/CreatoDisplay-Bold.otf') format('opentype')}
+@font-face{font-family:'Creato Display';font-weight:800;font-display:swap;src:local('Creato Display ExtraBold'),local('CreatoDisplay-ExtraBold'),url('./fonts/CreatoDisplay-ExtraBold.otf') format('opentype')}
+:root{--bg:#F4F8FB;--card:#fff;--ink:#16242E;--navy:#0A1633;--muted:#4A5A66;--line:#C8D7E2;--primary:#0E74BB;--primary-dark:#0A5A92;--secondary:#FAE54A;--secondary-soft:#FEF6B8;--secondary-ink:#5C4B00;--colegio-bg:#DCEBF6;--err:#A32D2D}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:clamp(17px,1.2vw + 14px,19px)/1.6 'Creato Display',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 clamp(17px,1.2vw + 14px,19px)/1.6 'Creato Display','Outfit',system-ui,-apple-system,'Segoe UI',sans-serif}
 main{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
-h1{font-size:clamp(1.5rem,3vw + .8rem,2.2rem);line-height:1.2;margin:0 0 8px;color:var(--primary-dark)}
+.hero{text-align:center;padding:0 0 24px}
+.hero img{display:block;width:min(62%,320px);height:auto;margin:0 auto 14px}
+.hero h1{font-size:clamp(2.7rem,11vw,3.0rem);font-weight:800;line-height:1.02;letter-spacing:-.025em;color:var(--navy);margin:0 auto 10px;}
+.hero .bar{width:72px;height:6px;border-radius:6px;background:var(--secondary);margin:30px auto 30px auto}
+.hero p.lead{color:var(--navy);max-width:60ch;margin:0 auto 18px;font-size:clamp(1.1rem,3.4vw,1.3rem);line-height:1.4}
+.hero .sub{font-size:clamp(1.45rem,5.2vw,0.8rem);font-weight:700;line-height:1.2;color:var(--ink);margin:0 auto 14px;}
+.hero .puente{color:var(--navy);margin:0 auto 22px}
+.cta{display:block;width:100%;max-width:600px;margin:0 auto;padding:18px 24px;border:0;border-radius:999px;background:var(--primary);color:#fff;font-weight:700;font-size:clamp(1.2rem,4.6vw,1.6rem);cursor:pointer}
+.cta:hover{background:var(--primary-dark)}
 h2{font-size:1.25rem;margin:0 0 12px}
-p.lead{color:var(--muted);margin:0 0 22px;max-width:60ch}
 button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--primary-dark);outline-offset:2px}
 .tabs{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:20px}
@@ -22,7 +34,6 @@ button,select,input,textarea{font:inherit;color:inherit}
 .tab[aria-selected=true]{background:var(--primary);color:#fff}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
 .filtros{display:flex;flex-direction:column;gap:4px}
-.filtros select{max-width:360px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .chip{padding:10px 18px;border:2px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer}
 .chip[aria-pressed=true]{border-color:var(--primary);background:var(--secondary);color:var(--ink);font-weight:700}
@@ -33,7 +44,6 @@ textarea{min-height:110px;resize:vertical}
 fieldset{border:0;padding:0;margin:0;min-width:0}
 .opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin-top:8px;font-weight:400;cursor:pointer}
 .opt input{width:22px;height:22px;margin:0;accent-color:var(--primary);flex:none}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .send{margin-top:24px;width:100%;padding:16px;border:0;border-radius:12px;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}
 .send:hover{background:var(--primary-dark)}
 .send:disabled{opacity:.6;cursor:wait}
@@ -56,25 +66,25 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 [hidden]{display:none!important}
 .invalid{border-color:var(--err)!important}
 .err-inline{margin:6px 0 0;color:var(--err);font-weight:700;font-size:.95rem}
-#logodomus{max-width: 30%; min-width: 30%; margin-bottom: 5%;}
 @media (min-width:600px){
   .tabs{grid-template-columns:1fr 1fr;max-width:520px}
 }
 @media (min-width:760px){
   .panel{padding:22px}
 }
-@media (max-width:380px){.row{grid-template-columns:1fr}}
 </style>
 </head>
-<body><script></script>
+<body>
 <main>
 
-    <header style="display: flex; justify-content: center; align-items: center;">
-        <img src="./NuevoLogoDomus.png" alt="Logo Domus" id="logodomus">
-    </header>
-
-  <h1>Recomendaciones entre familias</h1>
-  <p class="lead">Escuelas, colonias, actividades y universidades que les sirvieron a otras familias de niños, niñas y jóvenes neurodivergentes. Podés buscar o compartir la tuya.</p>
+  <header class="hero">
+    <img src="./NuevoLogoDomus.png" alt="Logo Domus">
+    <h1>Apoyo entre familias</h1>
+    <p class="sub">Escuelas, universidades y espacios artísticos</p>
+    <div class="bar" aria-hidden="true"></div>
+    <p class="lead">Estamos construyendo un directorio con recomendaciones que puedan facilitarle el camino a muchas familias.</p>
+    <p class="puente">Construyamos un puente entre todos.</p>
+  </header>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t-ver" aria-selected="true">Ver recomendaciones</button>
@@ -87,9 +97,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       <h2>¿Qué estás buscando?</h2>
       <div><div class="chips" id="chips">
         <button class="chip" data-tipo="escuela" aria-pressed="true">Escuela</button>
-        <button class="chip" data-tipo="actividad" aria-pressed="false">Actividad artística o recreativa</button>
-        <button class="chip" data-tipo="colonia" aria-pressed="false">Colonia</button>
-        <button class="chip" data-tipo="prelaboral" aria-pressed="false">Actividad pre laboral</button>
+        <button class="chip" data-tipo="actividad" aria-pressed="false">Espacios creativos no terapéuticos</button>
         <button class="chip" data-tipo="universidad" aria-pressed="false">Universidad</button>
       </div></div>
       </div>
@@ -105,16 +113,14 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       <fieldset>
         <legend>¿Qué querés recomendar?</legend>
         <label class="opt"><input type="radio" name="tipo" value="escuela" required> Escuela</label>
-        <label class="opt"><input type="radio" name="tipo" value="actividad" required> Actividad artística o recreativa</label>
-        <label class="opt"><input type="radio" name="tipo" value="colonia" required> Colonia</label>
-        <label class="opt"><input type="radio" name="tipo" value="prelaboral" required> Actividad pre laboral</label>
+        <label class="opt"><input type="radio" name="tipo" value="actividad" required> Espacios creativos no terapéuticos</label>
         <label class="opt"><input type="radio" name="tipo" value="universidad" required> Universidad</label>
       </fieldset>
 
       <label for="nombre">Nombre</label>
       <input type="text" id="nombre" maxlength="120" required autocomplete="off">
 
-            <fieldset id="g-niveles" hidden>
+      <fieldset id="g-niveles" hidden>
         <legend>¿Qué niveles tiene? <span class="hint">Marcá todos los que apliquen</span></legend>
         <label class="opt"><input type="checkbox" name="nivel" value="Jardín de infantes"> Jardín de infantes</label>
         <label class="opt"><input type="checkbox" name="nivel" value="Primaria"> Primaria</label>
@@ -138,7 +144,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 const API_URL = 'https://script.google.com/macros/s/AKfycbxaBpZMP7K5Xarn0aIukCdXa_bofuy4_npWEd5RtMN9Et4ThDMHad1kQY6eZJWUl1UG/exec';
 const $ = id => document.getElementById(id);
 let datos = [], tipoSel = 'escuela';
-const TIPOS = { escuela: 'Escuela', actividad: 'Actividad artística o recreativa', colonia: 'Colonia', prelaboral: 'Actividad pre laboral', universidad: 'Universidad' };
+const TIPOS = { escuela: 'Escuela', actividad: 'Espacios creativos no terapéuticos', colonia: 'Colonia', prelaboral: 'Actividad pre laboral', universidad: 'Universidad' };
 
 function vista(ver) {
   $('v-ver').hidden = !ver; $('v-sub').hidden = ver;
@@ -153,6 +159,10 @@ document.querySelectorAll('#chips .chip').forEach(c => c.onclick = () => {
   document.querySelectorAll('#chips .chip').forEach(x => x.setAttribute('aria-pressed', x === c));
   pintar();
 });
+
+// Botón grande del encabezado: si no existe en el HTML, el resto de la página igual funciona
+const cta = $('cta');
+if (cta) cta.onclick = () => vista(false);
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
@@ -170,7 +180,7 @@ function pintar() {
     c.appendChild(el('h3', '', d.nombre));
     const partes = [];
     if (d.niveles) partes.push('Niveles: ' + d.niveles);
-        if (d.zona) partes.push('Zona: ' + d.zona);
+    if (d.zona) partes.push('Zona: ' + d.zona);
     partes.forEach(p => c.appendChild(el('p', 'meta', p)));
     c.appendChild(el('p', '', d.comentario));
     if (d.contacto) c.appendChild(el('p', 'meta', 'Contacto: ' + d.contacto));
